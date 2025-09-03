@@ -1,0 +1,94 @@
+# Detection and Confidence Thresholds
+vision_thresholds:
+  card_detection:
+    template_match: 0.8
+    min_confidence: 0.7
+    consecutive_frames: 2
+    
+  ocr:
+    text_confidence: 0.6
+    digit_confidence: 0.7
+    amount_sanity_check: [0.01, 1000000]
+    
+  dealer_button:
+    detection_confidence: 0.6
+    position_stability: 3  # frames
+    
+  table_detection:
+    green_percentage: 3.0
+    min_card_shapes: 2
+    
+confidence_levels:
+  vision:
+    high: 0.9
+    medium: 0.7
+    low: 0.5
+    
+  player_classification:
+    high: 100    # hands needed for high confidence
+    medium: 30   # hands needed for medium confidence
+    low: 10      # hands needed for low confidence
+    
+  decision_making:
+    green: 0.8   # High confidence advice
+    yellow: 0.6  # Medium confidence advice
+    red: 0.4     # Low confidence advice
+
+performance_targets:
+  capture:
+    fps: 12
+    max_latency_ms: 50
+    
+  processing:
+    vision_latency_ms: 100
+    state_update_ms: 50
+    decision_latency_ms: 150
+    total_target_ms: 300
+    
+  memory:
+    max_frame_buffer_mb: 50
+    max_stats_cache_players: 100
+    
+player_classification:
+  vpip_thresholds:
+    tight: 18
+    loose: 28
+    very_loose: 40
+    
+  pfr_thresholds:
+    passive: 8
+    aggressive: 15
+    very_aggressive: 25
+    
+  aggression_thresholds:
+    passive: 1.0
+    aggressive: 2.0
+    very_aggressive: 4.0
+    
+  minimum_hands:
+    unknown: 0
+    low_confidence: 10
+    medium_confidence: 30
+    high_confidence: 100
+
+state_machine:
+  hand_detection:
+    new_hand_threshold: 5.0  # seconds between hands
+    max_hand_duration: 600   # 10 minutes max
+    
+  action_detection:
+    stack_change_threshold: 0.5  # minimum stack change to detect action
+    pot_increase_threshold: 0.5  # minimum pot increase
+    
+  street_transitions:
+    board_card_stability: 2  # frames before committing to new street
+    
+error_handling:
+  max_consecutive_errors: 5
+  error_cooldown_seconds: 10
+  auto_restart_threshold: 20
+  
+logging:
+  performance_log_interval: 60  # seconds
+  decision_log_all: true
+  error_log_level: "ERROR"

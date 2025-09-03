@@ -1,0 +1,135 @@
+# Strategic Rules Configuration
+preflop:
+  premium_hands:
+    - ["AA", "KK", "QQ", "AKs", "AKo"]
+  
+  strong_hands:
+    - ["JJ", "TT", "99", "AQs", "AQo", "AJs", "AJo", "KQs", "KQo"]
+  
+  medium_hands:
+    - ["88", "77", "66", "ATs", "ATo", "A9s", "KJs", "KJo", "QJs", "QJo"]
+  
+  speculative_hands:
+    - ["55", "44", "33", "22", "A8s", "A7s", "A6s", "A5s", "KTs", "QTs", "JTs"]
+  
+  position_factors:
+    EP: 0.7    # Early Position
+    MP: 0.8    # Middle Position  
+    HJ: 0.9    # Hijack
+    CO: 1.0    # Cutoff
+    BTN: 1.2   # Button
+    SB: 0.8    # Small Blind
+    BB: 0.9    # Big Blind
+    HU: 1.1    # Heads-up
+
+postflop:
+  spr_thresholds:
+    low: 3.0      # Low SPR - commit with top pair+
+    medium: 8.0   # Medium SPR - standard play
+    high: 15.0    # High SPR - need strong hands
+  
+  board_texture_adjustments:
+    dry: 1.1       # A72 rainbow - can bluff more
+    wet: 0.9       # 9T8 two-tone - bluff less
+    paired: 0.8    # A88 - be careful
+    monotone: 0.7  # KhQhJh - very dangerous
+    connected: 0.8 # 987 - many draws possible
+    high: 1.0      # AKQ - standard
+    low: 1.1       # 235 - can pressure
+  
+  pot_type_adjustments:
+    HU: 1.2        # Heads-up - more aggressive
+    MW: 0.8        # Multi-way - need stronger hands
+
+opponent_adjustments:
+  # Tight-Passive (Nit)
+  Nit:
+    bluff_factor: 1.8    # Bluff more - they fold easily
+    value_factor: 0.7    # Bet smaller - they won't call big
+    fold_to_aggression: 0.9
+    
+  # Tight-Aggressive  
+  TAG:
+    bluff_factor: 1.0    # Standard bluffing
+    value_factor: 1.0    # Standard value betting
+    fold_to_aggression: 0.7
+    
+  # Loose-Aggressive
+  LAG:
+    bluff_factor: 0.6    # Bluff less - they fight back
+    value_factor: 1.3    # Value bet bigger - they call light
+    fold_to_aggression: 0.4
+    
+  # Loose-Aggressive-Passive (Calling Station)
+  LAP:
+    bluff_factor: 0.2    # Don't bluff - they call everything
+    value_factor: 1.6    # Bet big for value - they call light
+    fold_to_aggression: 0.8
+    
+  # Maniac
+  Maniac:
+    bluff_factor: 0.1    # Never bluff - they bet everything
+    value_factor: 1.2    # Let them bet into you
+    fold_to_aggression: 0.2
+    
+  # Rock (Super tight)
+  Rock:
+    bluff_factor: 2.0    # Bluff very often
+    value_factor: 0.6    # Small value bets only
+    fold_to_aggression: 0.95
+
+sizing:
+  # Bet sizing as % of pot
+  small:
+    min: 25
+    max: 40
+    
+  medium:
+    min: 50  
+    max: 70
+    
+  big:
+    min: 75
+    max: 100
+    
+  overbet:
+    min: 110
+    max: 150
+  
+  # 3-bet sizing
+  three_bet:
+    in_position: 300      # 3x the original bet
+    out_of_position: 400  # 4x the original bet
+
+advanced_rules:
+  # SPR-specific advice
+  low_spr:  # ≤ 3
+    overpair_action: "shove_short"
+    tptk_action: "raise_big"
+    weak_pair_action: "fold"
+    
+  medium_spr:  # 3-8
+    overpair_action: "raise_med"
+    tptk_action: "raise_small"
+    weak_pair_action: "call"
+    
+  high_spr:  # > 8
+    overpair_action: "raise_small"
+    tptk_action: "call"
+    weak_pair_action: "fold"
+  
+  # Multi-way adjustments
+  multiway:
+    value_threshold: 0.8   # Need stronger hands
+    bluff_frequency: 0.3   # Bluff less often
+    sizing_reduction: 0.8  # Smaller bet sizes
+  
+  # Position-specific advice
+  in_position:
+    bluff_frequency: 1.2
+    value_betting: 1.1
+    
+  out_of_position:
+    bluff_frequency: 0.8
+    value_betting: 0.9
+    check_call_threshold: 0.6

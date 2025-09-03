@@ -1,0 +1,80 @@
+# Play-Money Poker Coach Configuration
+app:
+  name: "Play-Money Poker Coach"
+  version: "1.0.0"
+  
+capture:
+  fps: 12
+  max_tables: 4
+  frame_buffer_size: 10
+  
+  # Default table regions (can be calibrated)
+  default_regions:
+    - [100, 100, 800, 600]  # Table 1
+    - [950, 100, 800, 600]  # Table 2
+    - [100, 750, 800, 600]  # Table 3
+    - [950, 750, 800, 600]  # Table 4
+
+vision:
+  card_detection:
+    threshold: 0.8
+    min_confidence: 0.7
+    template_scales: [0.8, 1.0, 1.2]
+    
+  ocr:
+    digit_whitelist: "0123456789.,$"
+    min_confidence: 0.6
+    
+  dealer_detection:
+    threshold: 0.6
+
+state:
+  hand_timeout: 300  # 5 minutes max per hand
+  action_timeout: 30  # 30 seconds max per action
+  confidence_threshold: 0.7
+
+profiling:
+  min_hands_for_classification: 10
+  time_decay_days: 30
+  stats_cache_size: 100
+
+coaching:
+  decision_latency_target: 300  # milliseconds
+  confidence_levels:
+    green: 0.8
+    yellow: 0.6
+    red: 0.4
+
+ui:
+  overlay:
+    width: 280
+    height: 180
+    opacity: 0.95
+    always_on_top: true
+    position: [50, 50]
+    
+  colors:
+    background: "#111111"
+    text: "#eeeeee"
+    action_fold: "#ff6666"
+    action_call: "#ffff66"
+    action_raise: "#66ff66"
+    action_bluff: "#ff9966"
+    confidence_high: "#00ff00"
+    confidence_med: "#ffff00"
+    confidence_low: "#ff0000"
+
+guard:
+  play_money_tokens:
+    - "Play Money"
+    - "Play Chips"
+    - "Home Game (Play)"
+    - "Practice"
+    - "Demo"
+  check_interval: 2.0  # seconds
+  
+logging:
+  level: "INFO"
+  file: "data/poker_coach.log"
+  max_size_mb: 50
+  backup_count: 3

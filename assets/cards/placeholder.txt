@@ -1,0 +1,2 @@
+# Card template directory
+# Place 52 card template images here (2h.png, 3h.png, etc.)
